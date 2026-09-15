@@ -85,7 +85,11 @@
               flake-checker.enable = true;
             };
           };
-          devShells.default = config.pre-commit.devShell;
+          devShells.default = pkgs.mkShellNoCC {
+            __structuredAttrs = true;
+            strictDeps = true;
+            shellHook = config.pre-commit.installationScript;
+          };
         };
     };
 }
