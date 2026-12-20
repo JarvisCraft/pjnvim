@@ -1,4 +1,7 @@
 { pkgs, lib, ... }:
+let
+  inherit (pkgs.stdenv.hostPlatform) isLinux;
+in
 {
   plugins.telescope = {
     enable = true;
@@ -82,7 +85,7 @@
     imagemagick.enable = true;
     ffmpegthumbnailer.enable = true;
     poppler-utils.enable = true;
-    epub-thumbnailer.enable = pkgs.stdenv.isLinux;
-    fontpreview.enable = pkgs.stdenv.isLinux;
+    epub-thumbnailer.enable = isLinux;
+    fontpreview.enable = isLinux;
   };
 }
